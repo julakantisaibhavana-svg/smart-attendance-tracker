@@ -1,0 +1,61 @@
+[
+{"id":"SID01","name":"Rahul","father":"Ramesh","mother":"Sita","gender":"Male","dob":"2004-05-10","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"rahul01@gmail.com","phone":"9000000001","address":"Hyderabad","religion":"Hindu","section":"A","secondary":"10th - 9.5 GPA","intermediate":"MPC - 95%","password":"123"},
+
+{"id":"SID02","name":"Priya","father":"Suresh","mother":"Lakshmi","gender":"Female","dob":"2004-06-12","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"priya02@gmail.com","phone":"9000000002","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.2 GPA","intermediate":"MPC - 93%","password":"123"},
+
+{"id":"SID03","name":"Arjun","father":"Ravi","mother":"Anita","gender":"Male","dob":"2004-07-08","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"arjun03@gmail.com","phone":"9000000003","address":"Vijayawada","religion":"Hindu","section":"A","secondary":"10th - 9.0 GPA","intermediate":"MPC - 91%","password":"123"},
+
+{"id":"SID04","name":"Sneha","father":"Kumar","mother":"Radha","gender":"Female","dob":"2004-08-15","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"sneha04@gmail.com","phone":"9000000004","address":"Tenali","religion":"Hindu","section":"A","secondary":"10th - 9.3 GPA","intermediate":"MPC - 92%","password":"123"},
+
+{"id":"SID05","name":"Kiran","father":"Prasad","mother":"Latha","gender":"Male","dob":"2004-09-20","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"kiran05@gmail.com","phone":"9000000005","address":"Nellore","religion":"Hindu","section":"A","secondary":"10th - 8.9 GPA","intermediate":"MPC - 90%","password":"123"},
+
+{"id":"SID06","name":"Ravi","father":"Ramesh","mother":"Sujatha","gender":"Male","dob":"2004-05-18","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"ravi06@gmail.com","phone":"9000000006","address":"Ongole","religion":"Hindu","section":"A","secondary":"10th - 9.1 GPA","intermediate":"MPC - 91%","password":"123"},
+
+{"id":"SID07","name":"Divya","father":"Sridhar","mother":"Kavitha","gender":"Female","dob":"2004-04-25","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"divya07@gmail.com","phone":"9000000007","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.4 GPA","intermediate":"MPC - 94%","password":"123"},
+
+{"id":"SID08","name":"Anil","father":"Narayana","mother":"Padma","gender":"Male","dob":"2004-03-30","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"anil08@gmail.com","phone":"9000000008","address":"Chilakaluripet","religion":"Hindu","section":"A","secondary":"10th - 8.8 GPA","intermediate":"MPC - 89%","password":"123"},
+
+{"id":"SID09","name":"Meena","father":"Krishna","mother":"Sarala","gender":"Female","dob":"2004-02-14","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"meena09@gmail.com","phone":"9000000009","address":"Amaravati","religion":"Hindu","section":"A","secondary":"10th - 9.6 GPA","intermediate":"MPC - 95%","password":"123"},
+
+{"id":"SID10","name":"Vikram","father":"Mohan","mother":"Rekha","gender":"Male","dob":"2004-01-11","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"vikram10@gmail.com","phone":"9000000010","address":"Hyderabad","religion":"Hindu","section":"A","secondary":"10th - 9.0 GPA","intermediate":"MPC - 90%","password":"123"},
+
+{"id":"SID11","name":"Sita","father":"Raju","mother":"Annapurna","gender":"Female","dob":"2004-03-05","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"sita11@gmail.com","phone":"9000000011","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.2 GPA","intermediate":"MPC - 92%","password":"123"},
+
+{"id":"SID12","name":"Rohan","father":"Prakash","mother":"Sunitha","gender":"Male","dob":"2004-06-22","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"rohan12@gmail.com","phone":"9000000012","address":"Vijayawada","religion":"Hindu","section":"A","secondary":"10th - 8.7 GPA","intermediate":"MPC - 88%","password":"123"},
+
+{"id":"SID13","name":"Pooja","father":"Mahesh","mother":"Kusuma","gender":"Female","dob":"2004-07-17","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"pooja13@gmail.com","phone":"9000000013","address":"Tenali","religion":"Hindu","section":"A","secondary":"10th - 9.3 GPA","intermediate":"MPC - 93%","password":"123"},
+
+{"id":"SID14","name":"Amit","father":"Ramesh","mother":"Geetha","gender":"Male","dob":"2004-08-09","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"amit14@gmail.com","phone":"9000000014","address":"Nellore","religion":"Hindu","section":"A","secondary":"10th - 8.9 GPA","intermediate":"MPC - 89%","password":"123"},
+
+{"id":"SID15","name":"Neha","father":"Suresh","mother":"Lalitha","gender":"Female","dob":"2004-09-01","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"neha15@gmail.com","phone":"9000000015","address":"Ongole","religion":"Hindu","section":"A","secondary":"10th - 9.5 GPA","intermediate":"MPC - 94%","password":"123"},
+
+{"id":"SID16","name":"Varun","father":"Kiran","mother":"Sujatha","gender":"Male","dob":"2004-10-12","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"varun16@gmail.com","phone":"9000000016","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.1 GPA","intermediate":"MPC - 91%","password":"123"},
+
+{"id":"SID17","name":"Lakshmi","father":"Ravi","mother":"Anitha","gender":"Female","dob":"2004-11-03","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"lakshmi17@gmail.com","phone":"9000000017","address":"Chilakaluripet","religion":"Hindu","section":"A","secondary":"10th - 9.4 GPA","intermediate":"MPC - 94%","password":"123"},
+
+{"id":"SID18","name":"Tarun","father":"Narayana","mother":"Padma","gender":"Male","dob":"2004-12-21","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"tarun18@gmail.com","phone":"9000000018","address":"Amaravati","religion":"Hindu","section":"A","secondary":"10th - 8.8 GPA","intermediate":"MPC - 88%","password":"123"},
+
+{"id":"SID19","name":"Kavya","father":"Krishna","mother":"Sarala","gender":"Female","dob":"2004-01-29","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"kavya19@gmail.com","phone":"9000000019","address":"Hyderabad","religion":"Hindu","section":"A","secondary":"10th - 9.6 GPA","intermediate":"MPC - 95%","password":"123"},
+
+{"id":"SID20","name":"Manoj","father":"Mohan","mother":"Rekha","gender":"Male","dob":"2004-02-18","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"manoj20@gmail.com","phone":"9000000020","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.0 GPA","intermediate":"MPC - 90%","password":"123"},
+
+{"id":"SID21","name":"Ritu","father":"Raju","mother":"Annapurna","gender":"Female","dob":"2004-03-11","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"ritu21@gmail.com","phone":"9000000021","address":"Vijayawada","religion":"Hindu","section":"A","secondary":"10th - 9.2 GPA","intermediate":"MPC - 92%","password":"123"},
+
+{"id":"SID22","name":"Sanjay","father":"Prakash","mother":"Sunitha","gender":"Male","dob":"2004-04-27","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"sanjay22@gmail.com","phone":"9000000022","address":"Tenali","religion":"Hindu","section":"A","secondary":"10th - 8.7 GPA","intermediate":"MPC - 88%","password":"123"},
+
+{"id":"SID23","name":"Nikhil","father":"Mahesh","mother":"Kusuma","gender":"Male","dob":"2004-05-16","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"nikhil23@gmail.com","phone":"9000000023","address":"Nellore","religion":"Hindu","section":"A","secondary":"10th - 9.3 GPA","intermediate":"MPC - 93%","password":"123"},
+
+{"id":"SID24","name":"Deepa","father":"Ramesh","mother":"Geetha","gender":"Female","dob":"2004-06-09","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"deepa24@gmail.com","phone":"9000000024","address":"Ongole","religion":"Hindu","section":"A","secondary":"10th - 8.9 GPA","intermediate":"MPC - 89%","password":"123"},
+
+{"id":"SID25","name":"Ajay","father":"Suresh","mother":"Lalitha","gender":"Male","dob":"2004-07-02","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"ajay25@gmail.com","phone":"9000000025","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.5 GPA","intermediate":"MPC - 94%","password":"123"},
+
+{"id":"SID26","name":"Keerthi","father":"Kiran","mother":"Sujatha","gender":"Female","dob":"2004-08-14","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"keerthi26@gmail.com","phone":"9000000026","address":"Chilakaluripet","religion":"Hindu","section":"A","secondary":"10th - 9.1 GPA","intermediate":"MPC - 91%","password":"123"},
+
+{"id":"SID27","name":"Ramesh","father":"Ravi","mother":"Anitha","gender":"Male","dob":"2004-09-19","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"ramesh27@gmail.com","phone":"9000000027","address":"Amaravati","religion":"Hindu","section":"A","secondary":"10th - 9.4 GPA","intermediate":"MPC - 94%","password":"123"},
+
+{"id":"SID28","name":"Bhavya","father":"Narayana","mother":"Padma","gender":"Female","dob":"2004-10-08","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"bhavya28@gmail.com","phone":"9000000028","address":"Hyderabad","religion":"Hindu","section":"A","secondary":"10th - 8.8 GPA","intermediate":"MPC - 88%","password":"123"},
+
+{"id":"SID29","name":"Suresh","father":"Krishna","mother":"Sarala","gender":"Male","dob":"2004-11-26","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"suresh29@gmail.com","phone":"9000000029","address":"Guntur","religion":"Hindu","section":"A","secondary":"10th - 9.6 GPA","intermediate":"MPC - 95%","password":"123"},
+
+{"id":"SID30","name":"Anusha","father":"Mohan","mother":"Rekha","gender":"Female","dob":"2004-12-05","course":"B.Tech","branch":"CSE","year":"2","semester":"4","email":"anusha30@gmail.com","phone":"9000000030","address":"Vijayawada","religion":"Hindu","section":"A","secondary":"10th - 9.0 GPA","intermediate":"MPC - 90%","password":"123"}
+]

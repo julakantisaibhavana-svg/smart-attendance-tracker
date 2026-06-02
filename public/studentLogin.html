@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+<!-- LEFT SIDE -->
+<div class="left">
+<div class="left-content">
+
+<h1>Smart Attendance Tracker</h1>
+<p>Track attendance & performance easily</p>
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" width="200">
+
+</div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+
+<div class="login-box">
+
+<h2>Student Login</h2>
+
+<input type="text" id="id" placeholder="Enter Student ID">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+</div>
+</body>
+
+<script>
+async function login(){
+
+let id = document.getElementById("id").value;
+let password = document.getElementById("password").value;
+
+let res = await fetch("/getStudents");
+let students = await res.json();
+
+let user = students.find(s => s.id===id && s.password===password);
+
+if(user){
+localStorage.setItem("studentId", id);
+window.location="student.html";
+}else{
+alert("Invalid login");
+}
+}
+</script>
+
+
+</html>

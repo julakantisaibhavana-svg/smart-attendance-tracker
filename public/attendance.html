@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Class Attendance Sheet</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f5f5f5;
+}
+
+h1{
+margin-top:20px;
+}
+
+.top-bar{
+margin:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns: repeat(5,120px);
+gap:15px;
+justify-content:center;
+margin-top:30px;
+}
+
+.student{
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+button{
+margin-top:30px;
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Vignan PresenceHub</h1>
+
+<div class="top-bar">
+<div class="card">
+
+<label>Subject:</label>
+
+<select id="subject">
+<option>DAA</option>
+<option>OS</option>
+<option>COA</option>
+<option>FSD</option>
+<option>UHV</option>
+</select>
+
+&nbsp;&nbsp;&nbsp;
+
+<label>Date:</label>
+<input type="text" id="date" readonly>
+</div>
+</div>
+
+<div class="grid" id="studentGrid"></div>
+
+<button onclick="submitAttendance()">Submit</button>
+
+<script src="attendance.js"></script>
+
+</body>
+</html>

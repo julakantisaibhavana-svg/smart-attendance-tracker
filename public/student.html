@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 style="text-align:center; color:white;">Student Dashboard</h1>
+
+<!-- PROFILE -->
+<div class="card">
+<h2>Student Profile</h2>
+
+<p><b>Name:</b> <span id="name"></span></p>
+<p><b>Course:</b> <span id="course"></span></p>
+<p><b>Attendance:</b> <span id="attendance"></span></p>
+<p><b>Marks:</b> <span id="marks"></span></p>
+
+<p id="warning" style="color:red; font-weight:bold;"></p>
+</div>
+
+<!-- SUBJECT ATTENDANCE -->
+<div class="card">
+
+<h2>Subject-wise Attendance</h2>
+
+<p id="subjectAttendance"></p>
+
+<h3>Average Attendance: <span id="avgAttendance"></span></h3>
+<div class="chart-box">
+<canvas id="attendanceChart"></canvas>
+</div>
+</div>
+
+<!-- SUBJECT MARKS -->
+<div class="card">
+
+<h2>Subject-wise Marks</h2>
+
+<div id="subjectMarks"></div>
+
+<h3>Average Marks: <span id="avgMarks"></span></h3>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="button-group">
+
+<button class="btn" onclick="downloadReport()">Download Report</button>
+<button class="btn" onclick="openProfile()">Profile</button>
+<button class="btn" onclick="openGraph()">Attendance Graph</button>
+<button class="btn" onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+
+<script>
+
+let id = localStorage.getItem("studentId");
+
+if(!id){
+alert("Please login first");
+window.location = "index.html";
+}
+
+// 🔹 STUDENT PROFILE
+async function loadStudent(){
+let res = await fetch("/getStudent/"+id);
+let student = await res.json();
+
+document.getElementById("name").innerText = student.name;
+document.getElementById("course").innerText = student.course;
+}
+
+// 🔹 SUBJECT ATTENDANCE
+async function loadSubjectAttendance(){
+
+let res = await fetch("/getSubjectAttendance/" + id);
+let data = await res.json();
+
+let totalPresent = 0;
+let totalClasses = 0;
+
+let output = "";
+
+for(let subject in data){
+
+let present = data[subject].present;
+let total = data[subject].total;
+
+let percent = (present/total)*100;
+
+totalPresent += present;
+totalClasses += total;
+
+output += `${subject}: ${percent.toFixed(2)}% <br>`;
+}
+
+document.getElementById("subjectAttendance").innerHTML = output;
+
+let overall = totalClasses > 0 ? (totalPresent/totalClasses)*100 : 0;
+
+document.getElementById("attendance").innerText =
+overall.toFixed(2) + "%";
+
+document.getElementById("avgAttendance").innerText =
+overall.toFixed(2) + "%";
+
+// WARNING
+if(overall < 75){
+document.getElementById("warning").innerText =
+"⚠ Warning: Your attendance is below 75%";
+}
+
+// CHART
+let absent = totalClasses - totalPresent;
+createChart(totalPresent, absent);
+}
+
+// 🔹 CHART
+function createChart(present, absent){
+
+const ctx = document.getElementById("attendanceChart");
+
+new Chart(ctx, {
+type: "pie",
+data: {
+labels: ["Present","Absent"],
+datasets: [{
+data: [present, absent]
+}]
+}
+});
+}
+
+// 🔹 MARKS
+async function loadMarks(){
+
+let res = await fetch("/getSubjectMarks/" + id);
+let data = await res.json();
+
+let container = document.getElementById("subjectMarks");
+
+let total = 0;
+let count = 0;
+
+container.innerHTML = "";
+
+for(let subject in data){
+
+let marks = data[subject];
+
+total += marks;
+count++;
+
+container.innerHTML += `<p>${subject} → ${marks}</p>`;
+}
+
+let avg = count > 0 ? total/count : 0;
+
+document.getElementById("avgMarks").innerText =
+avg.toFixed(2);
+}
+
+// 🔹 DOWNLOAD
+function downloadReport(){
+
+let name = document.getElementById("name").innerText;
+let course = document.getElementById("course").innerText;
+let attendance = document.getElementById("attendance").innerText;
+
+let report =
+"Student Report\n\n"+
+"Name: "+name+"\n"+
+"Course: "+course+"\n"+
+"Attendance: "+attendance;
+
+let blob = new Blob([report],{type:"text/plain"});
+
+let link = document.createElement("a");
+link.href = URL.createObjectURL(blob);
+link.download = "attendance_report.txt";
+
+link.click();
+}
+
+// 🔹 NAVIGATION
+function openProfile(){
+window.location="profile.html";
+}
+
+function openGraph(){
+window.location="attendanceGraph.html";
+}
+
+// 🔹 LOGOUT
+function logout(){
+localStorage.removeItem("studentId");
+window.location="index.html";
+}
+
+// ✅ CALL FUNCTIONS
+loadStudent();
+loadSubjectAttendance();
+loadMarks();
+
+</script>
+
+</body>
+</html>

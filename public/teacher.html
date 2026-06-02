@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+
+/* container */
+.container {
+    width: 85%;
+    margin: 40px auto;
+}
+
+/* title */
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #2c3e50;   
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+/* grid layout */
+.grid {
+    display: flex;
+    gap: 25px;
+}
+
+/* cards */
+.card {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* inputs */
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* modern buttons */
+.btn {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Teacher Dashboard</h1>
+
+<p class="subtitle">Manage Attendance & Student Marks</p>
+
+<div class="grid">
+
+<!-- ATTENDANCE CARD -->
+<div class="card">
+
+<h3>📊 Attendance</h3>
+
+<p>Mark attendance for all students</p>
+
+<button class="btn" onclick="openAttendance()">
+Open Attendance Panel
+</button>
+
+<hr>
+
+<input type="text" id="studentId" placeholder="Student ID">
+
+<select id="attendanceSubject">
+<option>DAA</option>
+<option>OS</option>
+<option>COA</option>
+<option>FSD</option>
+<option>UHV</option>
+</select>
+
+<select id="status">
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+</select>
+
+<button class="btn" onclick="saveAttendance()">
+Save Attendance
+</button>
+
+</div>
+
+<!-- MARKS CARD -->
+<div class="card">
+
+<h3>📈 Add Marks</h3>
+
+<input type="text" id="marksId" placeholder="Student ID">
+
+<select id="marksSubject">
+<option>DAA</option>
+<option>OS</option>
+<option>COA</option>
+<option>FSD</option>
+<option>UHV</option>
+</select>
+
+<input type="number" id="marks" placeholder="Marks">
+
+<button class="btn" onclick="saveMarks()">
+Save Marks
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// open attendance grid page
+function openAttendance(){
+window.location.href = "attendance.html";
+}
+
+// save attendance
+async function saveAttendance(){
+
+let id = document.getElementById("studentId").value;
+let subject = document.getElementById("attendanceSubject").value;
+let status = document.getElementById("status").value;
+
+if(!id){
+alert("Enter Student ID");
+return;
+}
+
+await fetch("/saveAttendance",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+id:id,
+subject:subject,
+date:new Date().toISOString().slice(0,10),
+status:status
+})
+});
+
+alert("Attendance Saved ✅");
+
+}
+
+// save marks
+async function saveMarks(){
+
+let id = document.getElementById("marksId").value;
+let subject = document.getElementById("marksSubject").value;
+let marks = document.getElementById("marks").value;
+
+if(!id || !marks){
+alert("Enter all fields");
+return;
+}
+
+await fetch("/saveMarks",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+id:id,
+subject:subject,
+marks:marks
+})
+});
+
+alert("Marks Saved Successfully ✅");
+
+}
+function logout(){
+    localStorage.removeItem("teacherId");
+    window.location.href = "index.html";
+}
+
+</script>
+<div class="logout-container">
+    <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attendance Graph</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    margin: 50px auto;
+    width: 400px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Attendance Graph</h2>
+
+<canvas id="chart"></canvas>
+
+<br><br>
+<button onclick="goBack()">Back</button>
+
+</div>
+<button onclick="openGraph()">Attendance Graph</button>
+<script>
+
+let id = localStorage.getItem("studentId");
+
+async function loadGraph(){
+
+let res = await fetch("/getAttendance/" + id);
+let data = await res.json();
+
+let present = data.filter(a=>a.status==="Present").length;
+let absent = data.filter(a=>a.status==="Absent").length;
+
+const ctx = document.getElementById("chart");
+
+new Chart(ctx, {
+type: "pie",
+data: {
+labels: ["Present","Absent"],
+datasets: [{
+data: [present, absent]
+}]
+}
+});
+
+}
+
+function goBack(){
+window.location = "student.html";
+}
+
+loadGraph();
+
+function openGraph(){
+window.location = "attendanceGraph.html";
+}
+
+</script>
+
+</body>
+</html>

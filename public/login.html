@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Attendance Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Smart Attendance Tracker</h2>
+    <h3>Login</h3>
+
+    <select id="role">
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+    </select>
+
+    <input type="text" id="userid" placeholder="Enter ID">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+</div>
+
+<script>
+async function login(){
+
+let role = document.getElementById("role").value;
+let id = document.getElementById("userid").value;
+let password = document.getElementById("password").value;
+
+// 🔹 STUDENT LOGIN
+if(role === "student"){
+
+let res = await fetch("/getStudent/" + id);
+let student = await res.json();
+
+if(student && student.password === password){
+
+localStorage.setItem("studentId", id);
+window.location = "student.html";
+
+}else{
+alert("Invalid Student Login");
+}
+
+}
+
+// 🔹 TEACHER LOGIN
+else if(role === "teacher"){
+
+let res = await fetch("/teacherLogin",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({id:id,password:password})
+});
+
+let data = await res.json();
+
+if(data.success){
+window.location = "teacher.html";
+}else{
+alert("Invalid Teacher Login");
+}
+
+}
+
+}
+</script>
+
+</body>
+</html>

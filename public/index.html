@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="center">
+<div class="card welcome-card">
+
+<h1>Welcome to Smart Attendance Tracker</h1>
+<p>Track attendance & performance easily</p>
+
+<button class="btn" onclick="goNext()">Login</button>
+
+</div>
+</div>
+<video autoplay muted loop id="bg-video">
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<script>
+function goNext(){
+window.location = "role.html";
+}
+</script>
+
+</body>
+</html>
+<style>
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+</style>

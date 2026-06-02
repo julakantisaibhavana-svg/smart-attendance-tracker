@@ -1,0 +1,162 @@
+[
+  {
+    "id": "SID01",
+    "subject": "OS",
+    "marks": "15"
+  },
+  {
+    "id": "SID02",
+    "subject": "DAA",
+    "marks": "25"
+  },
+  {
+    "id": "SID03",
+    "subject": "DBMS",
+    "marks": "18"
+  },
+  {
+    "id": "SID04",
+    "subject": "CN",
+    "marks": "22"
+  },
+  {
+    "id": "SID05",
+    "subject": "OS",
+    "marks": "28"
+  },
+  {
+    "id": "SID06",
+    "subject": "DAA",
+    "marks": "12"
+  },
+  {
+    "id": "SID07",
+    "subject": "DBMS",
+    "marks": "20"
+  },
+  {
+    "id": "SID08",
+    "subject": "CN",
+    "marks": "17"
+  },
+  {
+    "id": "SID09",
+    "subject": "OS",
+    "marks": "23"
+  },
+  {
+    "id": "SID10",
+    "subject": "DAA",
+    "marks": "30"
+  },
+  {
+    "id": "SID11",
+    "subject": "DBMS",
+    "marks": "14"
+  },
+  {
+    "id": "SID12",
+    "subject": "CN",
+    "marks": "26"
+  },
+  {
+    "id": "SID13",
+    "subject": "OS",
+    "marks": "19"
+  },
+  {
+    "id": "SID14",
+    "subject": "DAA",
+    "marks": "21"
+  },
+  {
+    "id": "SID15",
+    "subject": "DBMS",
+    "marks": "27"
+  },
+  {
+    "id": "SID16",
+    "subject": "CN",
+    "marks": "16"
+  },
+  {
+    "id": "SID17",
+    "subject": "OS",
+    "marks": "24"
+  },
+  {
+    "id": "SID18",
+    "subject": "DAA",
+    "marks": "11"
+  },
+  {
+    "id": "SID19",
+    "subject": "DBMS",
+    "marks": "29"
+  },
+  {
+    "id": "SID20",
+    "subject": "CN",
+    "marks": "13"
+  },
+  {
+    "id": "SID21",
+    "subject": "OS",
+    "marks": "18"
+  },
+  {
+    "id": "SID22",
+    "subject": "DAA",
+    "marks": "22"
+  },
+  {
+    "id": "SID23",
+    "subject": "DBMS",
+    "marks": "25"
+  },
+  {
+    "id": "SID24",
+    "subject": "CN",
+    "marks": "20"
+  },
+  {
+    "id": "SID25",
+    "subject": "OS",
+    "marks": "30"
+  },
+  {
+    "id": "SID26",
+    "subject": "DAA",
+    "marks": "17"
+  },
+  {
+    "id": "SID27",
+    "subject": "DBMS",
+    "marks": "15"
+  },
+  {
+    "id": "SID28",
+    "subject": "CN",
+    "marks": "28"
+  },
+  {
+    "id": "SID29",
+    "subject": "OS",
+    "marks": "21"
+  },
+  {
+    "id": "SID30",
+    "subject": "DAA",
+    "marks": "19"
+  },
+  {
+    "id": "SID30",
+    "subject": "DAA",
+    "marks": "60"
+  },
+  {
+    "id": "SID01",
+    "subject": "COA",
+    "marks": "60"
+  }
+]

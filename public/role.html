@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Role</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Extra styling for this page */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+   background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.container {
+    width: 350px;
+    margin: 120px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+}
+
+h2 {
+    color: #2c3e50;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="card center-box">
+
+<h2>Select Your Role</h2>
+
+<button onclick="goStudent()">Student</button>
+<button onclick="goTeacher()">Teacher</button>
+<button onclick="goAdmin()">Admin</button>
+
+</div>
+</div>
+
+
+<script>
+function goStudent(){
+window.location.href = "studentLogin.html";
+}
+
+function goTeacher(){
+window.location.href = "teacherLogin.html";
+
+}
+function goAdmin(){
+window.location="adminLogin.html";
+}
+</script>
+
+</body>
+</html>

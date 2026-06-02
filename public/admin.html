@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Admin Dashboard</h1>
+
+<!-- CENTER BUTTONS -->
+<div class="menu">
+    <button class="btn" onclick="showSection('students')">All Students</button>
+    <button class="btn" onclick="showSection('attendance')">Attendance</button>
+    <button class="btn" onclick="showSection('marks')">Marks</button>
+</div>
+
+<!-- STUDENTS -->
+<div class="card" id="studentsSection" style="display:none;">
+<h3>All Students</h3>
+<div id="students"></div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="card" id="attendanceSection" style="display:none;">
+<h3>All Attendance Records</h3>
+<div id="attendance"></div>
+</div>
+
+<!-- MARKS -->
+<div class="card" id="marksSection" style="display:none;">
+<h3>All Marks</h3>
+<div id="marks"></div>
+</div>
+
+<div class="logout-container">
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<script>
+
+// 🔐 SECURITY
+if(localStorage.getItem("admin") !== "true"){
+    alert("Unauthorized");
+    window.location="adminLogin.html";
+}
+
+// 🎯 SHOW ONLY ONE SECTION
+function showSection(section){
+
+// hide all
+document.getElementById("studentsSection").style.display = "none";
+document.getElementById("attendanceSection").style.display = "none";
+document.getElementById("marksSection").style.display = "none";
+
+// show selected + load data
+if(section === "students"){
+    document.getElementById("studentsSection").style.display = "block";
+    loadStudents();
+}
+else if(section === "attendance"){
+    document.getElementById("attendanceSection").style.display = "block";
+    loadAttendance();
+}
+else if(section === "marks"){
+    document.getElementById("marksSection").style.display = "block";
+    loadMarks();
+}
+
+}
+
+// 👨‍🎓 STUDENTS
+function loadStudents(){
+fetch("/getStudents")
+.then(res=>res.json())
+.then(data=>{
+let output="";
+data.forEach(s=>{
+output += s.id + " - " + s.name + "<br>";
+});
+document.getElementById("students").innerHTML = output;
+});
+}
+
+// 📅 ATTENDANCE
+function loadAttendance(){
+fetch("/getAllAttendance")
+.then(res=>res.json())
+.then(data=>{
+let output="";
+data.forEach(a=>{
+output += a.id + " - " + a.date + " - " + a.status + "<br>";
+});
+document.getElementById("attendance").innerHTML = output;
+});
+}
+
+// 📊 MARKS
+function loadMarks(){
+fetch("/getAllMarks")
+.then(res=>res.json())
+.then(data=>{
+
+    let output = "";
+
+    data.forEach(m=>{
+        output += m.id + " - " + m.subject + " - " + m.marks + "<br>";
+    });
+
+    document.getElementById("marks").innerHTML = output;
+
+});
+}
+
+// 🚪 LOGOUT
+function logout(){
+localStorage.removeItem("admin");
+window.location="adminLogin.html";
+}
+
+</script>
+
+</body>
+</html>

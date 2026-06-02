@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Profile</title>
+</head>
+
+<body>
+
+<h2>Student Profile</h2>
+
+<p>Name: <span id="name"></span></p>
+<p>Father Name: <span id="father"></span></p>
+<p>Mother Name: <span id="mother"></span></p>
+<p>Gender: <span id="gender"></span></p>
+<p>DOB: <span id="dob"></span></p>
+
+<p>Course: <span id="course"></span></p>
+<p>Branch: <span id="branch"></span></p>
+<p>Year: <span id="year"></span></p>
+<p>Semester: <span id="semester"></span></p>
+
+<p>Email: <span id="email"></span></p>
+<p>Phone: <span id="phone"></span></p>
+<p>Address: <span id="address"></span></p>
+
+<p>Religion: <span id="religion"></span></p>
+<p>Section: <span id="section"></span></p>
+
+<h3>Education</h3>
+<p>10th: <span id="secondary"></span></p>
+<p>Intermediate: <span id="intermediate"></span></p>
+
+<script>
+
+let id = localStorage.getItem("studentId");
+
+async function loadProfile(){
+
+let res = await fetch("/getStudent/"+id);
+let s = await res.json();
+
+document.getElementById("name").innerText = s.name;
+document.getElementById("father").innerText = s.father || "N/A";
+document.getElementById("mother").innerText = s.mother || "N/A";
+document.getElementById("gender").innerText = s.gender;
+document.getElementById("dob").innerText = s.dob;
+
+document.getElementById("course").innerText = s.course;
+document.getElementById("branch").innerText = s.branch;
+document.getElementById("year").innerText = s.year;
+document.getElementById("semester").innerText = s.semester;
+
+document.getElementById("email").innerText = s.email;
+document.getElementById("phone").innerText = s.phone;
+document.getElementById("address").innerText = s.address;
+
+document.getElementById("religion").innerText = s.religion;
+document.getElementById("section").innerText = s.section;
+
+document.getElementById("secondary").innerText = s.secondary;
+document.getElementById("intermediate").innerText = s.intermediate;
+
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
